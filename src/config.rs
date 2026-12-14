@@ -15,10 +15,22 @@ pub struct Config {
     /// The recorder's project joined last: joined again by itself when it is found.
     #[serde(default)]
     pub last_session: Option<String>,
+    /// Sound buffer asked of PipeWire, frames: small = little delay between the voice and
+    /// the headphones. Doubled by itself when the computer cannot keep up.
+    #[serde(default = "small_buffer")]
+    pub buffer: u32,
 }
+
+/// Smallest and largest sound buffer, frames.
+pub const MIN_BUFFER: u32 = 32;
+pub const MAX_BUFFER: u32 = 1024;
 
 fn one() -> usize {
     1
+}
+
+fn small_buffer() -> u32 {
+    128
 }
 
 impl Default for Config {
@@ -27,6 +39,7 @@ impl Default for Config {
             name: String::new(),
             channels: 1,
             last_session: None,
+            buffer: small_buffer(),
         }
     }
 }
@@ -52,6 +65,7 @@ impl Config {
             .and_then(|text| serde_json::from_str(&text).ok())
             .unwrap_or_default();
         c.channels = c.channels.clamp(1, 2);
+        c.buffer = c.buffer.clamp(MIN_BUFFER, MAX_BUFFER).next_power_of_two();
         if c.name.trim().is_empty() {
             c.name = host_name();
         }

@@ -9,7 +9,7 @@ use std::time::{Duration, Instant};
 use eframe::egui::{self, Color32, CornerRadius, Pos2, Rect, RichText, Sense, Stroke, Vec2};
 
 use crate::audio::{Audio, Monitor};
-use crate::config::Config;
+use crate::config::{Config, MAX_BUFFER};
 use crate::discovery::{Discovery, Found, pick_input};
 use crate::link::Link;
 
@@ -18,6 +18,9 @@ const FADER_MAX_DB: f32 = 10.0;
 const METER_FLOOR: f32 = -60.0;
 const METER_TOP: f32 = 6.0;
 const METER_FALL: f32 = 30.0;
+/// Xruns in one window of this length mean the buffer is too small for this computer.
+const XRUN_WINDOW: Duration = Duration::from_secs(10);
+const XRUNS_TOO_MANY: u64 = 3;
 /// The transport state counts as unknown when no message came for this long.
 const TRANSPORT_TIMEOUT: Duration = Duration::from_secs(3);
 
@@ -55,6 +58,8 @@ pub struct App {
     meters: [f32; 2],
     last_frame: Instant,
     last_second: Instant,
+    /// Start of the current xrun window and the count at its start.
+    xrun_window: (Instant, u64),
 }
 
 /// The window icon (X11; on Wayland the desktop takes it from `acompanion.desktop`).
@@ -92,6 +97,8 @@ pub fn run(audio: Audio, config: Config) -> eframe::Result {
                 meters: [f32::NEG_INFINITY; 2],
                 last_frame: Instant::now(),
                 last_second: Instant::now() - Duration::from_secs(2),
+                // The first seconds are left out: PipeWire switching the buffer clicks.
+                xrun_window: (Instant::now() + Duration::from_secs(5), 0),
             }))
         }),
     )
@@ -209,6 +216,7 @@ impl App {
         if self.last_second.elapsed() >= Duration::from_secs(1) {
             self.last_second = Instant::now();
             self.audio.measure_latency();
+            self.watch_xruns();
         }
         let m = &self.audio.monitor;
         Monitor::set(&m.mix_gain, fader_gain(self.mix_db));
@@ -223,6 +231,29 @@ impl App {
             } else {
                 (*meter - METER_FALL * dt).max(db)
             };
+        }
+    }
+
+    /// Too many xruns: a twice larger buffer from the next start on.
+    fn watch_xruns(&mut self) {
+        let (since, count) = self.xrun_window;
+        if since.elapsed() < XRUN_WINDOW {
+            return;
+        }
+        let xruns = self.audio.monitor.xruns.load(Relaxed);
+        self.xrun_window = (Instant::now(), xruns);
+        let buffer = self.audio.buffer_size();
+        if xruns.saturating_sub(count) >= XRUNS_TOO_MANY
+            && buffer >= self.config.buffer
+            && self.config.buffer < MAX_BUFFER
+        {
+            self.config.buffer = (buffer * 2).min(MAX_BUFFER);
+            self.config.save();
+            self.message = format!(
+                "Komputer nie nadąża z buforem {buffer} - słychać przerwy. Uruchom program \
+                 ponownie: będzie bufor {} (trochę większe opóźnienie).",
+                self.config.buffer
+            );
         }
     }
 
@@ -427,7 +458,11 @@ impl App {
 
     fn status(&self, ui: &mut egui::Ui) {
         let xruns = self.audio.monitor.xruns.load(Relaxed);
-        let mut parts = Vec::new();
+        let buffer = self.audio.buffer_size();
+        let mut parts = vec![format!(
+            "bufor dźwięku {buffer} ({:.1} ms)",
+            buffer as f64 * 1000.0 / self.audio.sample_rate as f64
+        )];
         if let Some(link) = &self.link {
             let rx = link.rx.snapshot();
             if rx.stream != 0 {
