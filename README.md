@@ -24,6 +24,16 @@ w słuchawkach miks, który przychodzi z powrotem.
 Wejścia `in_1`/`in_2` program sam podłącza do pierwszych wejść karty, a wyjścia
 `out_l`/`out_r` do jej wyjść. Inne połączenie można ustawić w qpwgraph.
 
+## Opóźnienie odsłuchu
+
+Własny głos w słuchawkach przechodzi przez kartę dźwiękową i komputer. Opóźnienie zależy
+głównie od bufora dźwięku PipeWire. Domyślny to zwykle 1024 próbki: około 21 ms w każdą
+stronę, co już słychać. Dlatego program prosi PipeWire o bufor 128 próbek (2,7 ms) na
+czas swojego działania. Ustawienie dotyczy całego dźwięku komputera, ale tylko dopóki
+acompanion działa; po zamknięciu PipeWire wraca do swojego. Jeśli komputer nie nadąża
+(przerwy w dźwięku), program zapisuje dwa razy większy bufor i prosi o ponowne
+uruchomienie. Obecny bufor widać na dole okna.
+
 ## Wymagania
 
 Ubuntu z PipeWire, pakiety `pipewire-jack`, `libjack-jackd2-dev`, `build-essential`,
