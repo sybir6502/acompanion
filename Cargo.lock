@@ -1288,6 +1288,7 @@ dependencies = [
 [[package]]
 name = "netaudio"
 version = "0.1.0"
+source = "git+https://github.com/sybir6502/recorder?branch=main#4a84e9c18480de4f4ff4d37d3a2b6b74c831503f"
 dependencies = [
  "libc",
  "rtrb",
