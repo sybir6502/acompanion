@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4152"/>
+      <stop offset="1" stop-color="#1b1f29"/>
+    </linearGradient>
+    <linearGradient id="mic" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9097a5"/>
+      <stop offset="0.45" stop-color="#f4f6fa"/>
+      <stop offset="1" stop-color="#7d8493"/>
+    </linearGradient>
+    <radialGradient id="rec" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ff8a7a"/>
+      <stop offset="0.45" stop-color="#f0302a"/>
+      <stop offset="1" stop-color="#a50f14"/>
+    </radialGradient>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="48" fill="url(#body)"/>
+  <!-- headphones -->
+  <path d="M60 150 V128 a68 68 0 0 1 136 0 V150" fill="none" stroke="#0b0d12" stroke-width="16" stroke-linecap="round"/>
+  <rect x="44" y="140" width="30" height="52" rx="10" fill="#2fd17a"/>
+  <rect x="182" y="140" width="30" height="52" rx="10" fill="#2fd17a"/>
+  <!-- microphone -->
+  <rect x="104" y="70" width="48" height="84" rx="24" fill="url(#mic)" stroke="#0b0d12" stroke-width="3"/>
+  <g stroke="#5a6170" stroke-width="3">
+    <line x1="108" y1="92" x2="148" y2="92"/>
+    <line x1="106" y1="106" x2="150" y2="106"/>
+    <line x1="106" y1="120" x2="150" y2="120"/>
+  </g>
+  <path d="M92 132 a36 36 0 0 0 72 0" fill="none" stroke="#c9ced8" stroke-width="7" stroke-linecap="round"/>
+  <line x1="128" y1="168" x2="128" y2="196" stroke="#c9ced8" stroke-width="7"/>
+  <line x1="106" y1="200" x2="150" y2="200" stroke="#c9ced8" stroke-width="7" stroke-linecap="round"/>
+  <!-- recording light -->
+  <circle cx="194" cy="62" r="26" fill="#0b0d12"/>
+  <circle cx="194" cy="62" r="21" fill="url(#rec)"/>
+</svg>
