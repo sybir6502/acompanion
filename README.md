@@ -1,5 +1,7 @@
 # acompanion
 
+**English** | [Polski](README.pl.md)
+
 An app for a musician (e.g. a vocalist) taking part in a recording session with
 [recorder](https://github.com/sybir6502/recorder) on a local network. The musician doesn't
 enter any addresses or ports: the app finds the recorder on the network by itself, sends it
