@@ -7,19 +7,24 @@ An app for a musician (e.g. a vocalist) taking part in a recording session with
 enter any addresses or ports: the app finds the recorder on the network by itself, sends it
 the microphone signal and plays back the mix that comes back in the headphones.
 
+The app's interface is in Polish; labels below are given in Polish with an English
+translation.
+
 ## What's in the window
 
-- **Your name**: how the recorder will label your tracks (defaults to the computer's name).
-- **Sessions found**: projects of recorders running on the network. "Join" sends audio to a
-  free recorder input. The app remembers the project and joins it automatically on the next
-  start once it finds it. "Disconnect" stops sending.
-- **Indicator light**: red "RECORDING" while the engineer is recording, green "playing" or
-  "stop", with the song clock.
-- **Sending**: 1 channel (microphone only, one track in the recorder) or 2 channels (e.g.
-  vocals and guitar).
-- **Microphone**: the level of what you're sending. Red means too loud - turn down the gain
-  on your audio interface.
-- **Mix** and **Me**: headphone volume of what comes back from the recorder and of your own
+- **"Twoje imię" (Your name)**: how the recorder will label your tracks (defaults to the
+  computer's name).
+- **"Znalezione sesje" (Sessions found)**: projects of recorders running on the network.
+  "Dołącz" (Join) sends audio to a free recorder input. The app remembers the project and
+  joins it automatically on the next start once it finds it. "Rozłącz" (Disconnect) stops
+  sending.
+- **Indicator light**: red "NAGRYWANIE" (RECORDING) while the engineer is recording, green
+  "odtwarzanie" (playing) or "stop", with the song clock.
+- **"Wysyłam" (Sending)**: 1 channel (microphone only, one track in the recorder) or
+  2 channels (e.g. vocals and guitar).
+- **"Mikrofon" (Microphone)**: the level of what you're sending. Red means too loud - turn
+  down the gain on your audio interface.
+- **"Miks" (Mix)** and **"Ja" (Me)**: headphone volume of what comes back from the recorder and of your own
   voice. You hear your own voice without the network delay. Double-click sets 0 dB.
 - At the bottom: connection status (buffer, lost packets, ping).
 
