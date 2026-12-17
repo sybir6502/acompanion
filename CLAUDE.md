@@ -1,6 +1,8 @@
 # Zasady projektu
 
 - Rozmowa i dokumentacja po polsku; kod, komentarze i nazwy w kodzie po angielsku.
+  Wyjątek: `README.md` jest po angielsku, a `README.pl.md` to jego polska wersja;
+  przy zmianach aktualizować oba.
 - Tylko Linux (Ubuntu), audio przez API JACK (w praktyce PipeWire). Bez cpal i bez Windows/macOS.
 - acompanion to program dla muzyka (np. wokalisty) do sesji nagraniowej z `recorder`
   (https://github.com/sybir6502/recorder). Protokół i biblioteka sieciowa `netaudio` są

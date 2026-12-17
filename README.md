@@ -1,46 +1,49 @@
 # acompanion
 
-Program dla muzyka (np. wokalisty) do sesji nagraniowej z
-[recorderem](https://github.com/sybir6502/recorder) w sieci lokalnej. Muzyk nie wpisuje
-adresów ani portów: program sam znajduje recorder w sieci, wysyła mu mikrofon i odtwarza
-w słuchawkach miks, który przychodzi z powrotem.
+**English** | [Polski](README.pl.md)
 
-## Co jest w oknie
+An app for a musician (e.g. a vocalist) taking part in a recording session with
+[recorder](https://github.com/sybir6502/recorder) on a local network. The musician doesn't
+enter any addresses or ports: the app finds the recorder on the network by itself, sends it
+the microphone signal and plays back the mix that comes back in the headphones.
 
-- **Twoje imię**: tak recorder podpisze Twoje ścieżki (domyślnie nazwa komputera).
-- **Znalezione sesje**: projekty recorderów działających w sieci. „Dołącz” wysyła dźwięk na
-  wolne wejście recordera. Program zapamiętuje projekt i przy następnym uruchomieniu
-  dołącza do niego sam, gdy go znajdzie. „Rozłącz” kończy wysyłanie.
-- **Lampka**: czerwone „NAGRYWANIE”, gdy realizator nagrywa, zielone „odtwarzanie” albo
-  „stop”, z zegarem utworu.
-- **Wysyłam**: 1 kanał (sam mikrofon, jedna ścieżka w recorderze) albo 2 kanały (np. wokal
-  i gitara).
-- **Mikrofon**: poziom tego, co wysyłasz. Czerwone znaczy za głośno - przycisz wzmocnienie
-  w interfejsie audio.
-- **Miks** i **Ja**: głośność w słuchawkach tego, co przychodzi z recordera, i własnego
-  głosu. Swój głos słyszysz bez opóźnienia sieci. Dwuklik ustawia 0 dB.
-- Na dole: stan połączenia (bufor, zgubione pakiety, ping).
+## What's in the window
 
-Wejścia `in_1`/`in_2` program sam podłącza do pierwszych wejść karty, a wyjścia
-`out_l`/`out_r` do jej wyjść. Inne połączenie można ustawić w qpwgraph.
+- **Your name**: how the recorder will label your tracks (defaults to the computer's name).
+- **Sessions found**: projects of recorders running on the network. "Join" sends audio to a
+  free recorder input. The app remembers the project and joins it automatically on the next
+  start once it finds it. "Disconnect" stops sending.
+- **Indicator light**: red "RECORDING" while the engineer is recording, green "playing" or
+  "stop", with the song clock.
+- **Sending**: 1 channel (microphone only, one track in the recorder) or 2 channels (e.g.
+  vocals and guitar).
+- **Microphone**: the level of what you're sending. Red means too loud - turn down the gain
+  on your audio interface.
+- **Mix** and **Me**: headphone volume of what comes back from the recorder and of your own
+  voice. You hear your own voice without the network delay. Double-click sets 0 dB.
+- At the bottom: connection status (buffer, lost packets, ping).
 
-## Opóźnienie odsłuchu
+The app automatically connects the `in_1`/`in_2` inputs to the sound card's first inputs,
+and the `out_l`/`out_r` outputs to its outputs. You can set up different connections in
+qpwgraph.
 
-Własny głos w słuchawkach przechodzi przez kartę dźwiękową i komputer. Opóźnienie zależy
-głównie od bufora dźwięku PipeWire. Domyślny to zwykle 1024 próbki: około 21 ms w każdą
-stronę, co już słychać. Dlatego program prosi PipeWire o bufor 128 próbek (2,7 ms) na
-czas swojego działania. Ustawienie dotyczy całego dźwięku komputera, ale tylko dopóki
-acompanion działa; po zamknięciu PipeWire wraca do swojego. Jeśli komputer nie nadąża
-(przerwy w dźwięku), program zapisuje dwa razy większy bufor i prosi o ponowne
-uruchomienie. Obecny bufor widać na dole okna.
+## Monitoring latency
 
-## Wymagania
+Your own voice in the headphones passes through the sound card and the computer. The latency
+depends mainly on the PipeWire audio buffer. The default is usually 1024 samples: about
+21 ms each way, which is already audible. That's why the app asks PipeWire for a 128-sample
+buffer (2.7 ms) while it is running. The setting affects all audio on the computer, but only
+as long as acompanion is running; after it closes, PipeWire goes back to its own setting. If
+the computer can't keep up (audio dropouts), the app saves a buffer twice as large and asks
+you to restart it. The current buffer is shown at the bottom of the window.
 
-Ubuntu z PipeWire, pakiety `pipewire-jack`, `libjack-jackd2-dev`, `build-essential`,
-`git` i Rust (stable, przez `rustup`). Recorder i ten program muszą mówić tą samą wersją
-protokołu (teraz 4), więc oba buduje się z aktualnych źródeł.
+## Requirements
 
-## Instalacja
+Ubuntu with PipeWire, the packages `pipewire-jack`, `libjack-jackd2-dev`, `build-essential`,
+`git`, and Rust (stable, via `rustup`). The recorder and this app must speak the same
+protocol version (currently 4), so build both from current sources.
+
+## Installation
 
 ```bash
 git clone https://github.com/sybir6502/acompanion.git
@@ -48,30 +51,31 @@ cd acompanion
 ./install.sh
 ```
 
-Skrypt buduje program i dodaje go do menu programów (z ikoną). Bez instalacji:
-`cargo build --release` i `pw-jack target/release/acompanion`.
+The script builds the app and adds it to the applications menu (with an icon). Without
+installing: `cargo build --release` and `pw-jack target/release/acompanion`.
 
-## Gdy recorder się nie pokazuje
+## If the recorder doesn't show up
 
-- Oba komputery muszą być w tej samej sieci lokalnej (ta sama sieć Wi-Fi albo kabel).
-- Recorder ogłasza się na porcie UDP 9499. Jeśli działa zapora (`ufw`), trzeba go
-  wpuścić: `sudo ufw allow 9499/udp` (i porty wejść recordera, domyślnie 9501-9504, na
-  komputerze z recorderem).
-- Obie strony muszą mieć tę samą częstotliwość próbkowania (zwykle 48000 Hz); program
-  mówi, gdy jest inaczej.
+- Both computers must be on the same local network (the same Wi-Fi network or a cable).
+- The recorder announces itself on UDP port 9499. If a firewall (`ufw`) is active, it has to
+  be allowed: `sudo ufw allow 9499/udp` (plus the recorder's input ports, 9501-9504 by
+  default, on the recorder's computer).
+- Both sides must use the same sample rate (usually 48000 Hz); the app tells you if they
+  differ.
 
-## Dla programisty
+## For developers
 
-Protokół i biblioteka sieciowa `netaudio` są w repozytorium recordera (zależność z gita,
-opis: `docs/PROTOCOL.md` recordera). Żeby budować z lokalną kopią recordera obok (np.
-przed wysłaniem zmian protokołu), utwórz `.cargo/config.toml`:
+The protocol and the `netaudio` networking library live in the recorder repository (a git
+dependency; see the recorder's `docs/PROTOCOL.md`). To build against a local copy of the
+recorder next to this one (e.g. before pushing protocol changes), create
+`.cargo/config.toml`:
 
 ```toml
 [patch."https://github.com/sybir6502/recorder"]
 netaudio = { path = "../recorder/crates/netaudio" }
 ```
 
-Budowa: `src/audio.rs` (klient JACK przez cały czas działania; części sieciowe dostaje
-kolejką), `src/link.rs` (połączenie z wejściem recordera), `src/discovery.rs`
-(ogłoszenia recorderów), `src/gui.rs` (okno), `src/config.rs`
+Layout: `src/audio.rs` (JACK client for the whole run time; it receives the networking parts
+through a queue), `src/link.rs` (connection to a recorder input), `src/discovery.rs`
+(recorder announcements), `src/gui.rs` (window), `src/config.rs`
 (`~/.config/acompanion/config.json`).
